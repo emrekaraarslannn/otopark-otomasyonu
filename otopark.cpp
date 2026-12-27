@@ -2,9 +2,6 @@
 #include <fstream>
 #include <string>
 #include <cstdlib>
-#ifdef _WIN32
-#include <windows.h>
-#endif
 using namespace std;
 
 struct Arac {
@@ -57,21 +54,21 @@ void yazdir(int i) {
 void ekle() {
     int yer = bul("");
     if (yer == -1) { cout << "Otopark dolu!" << endl; return; }
-    string plaka = oku("Plaka (boþluksuz): ");
-    if (plaka == "" || plaka.find(' ') != string::npos) { cout << "Geçersiz plaka!" << endl; return; }
-    if (bul(plaka) != -1) { cout << "Bu araç zaten otoparkta!" << endl; return; }
-    int tip = atoi(oku("Araç tipi (1-Motosiklet 2-Otomobil 3-Minibüs): ").c_str());
-    if (tip < 1 || tip > 3) { cout << "Geçersiz araç tipi!" << endl; return; }
+    string plaka = oku("Plaka (bosluksuz): ");
+    if (plaka == "" || plaka.find(' ') != string::npos) { cout << "Gecersiz plaka!" << endl; return; }
+    if (bul(plaka) != -1) { cout << "Bu arac zaten otoparkta!" << endl; return; }
+    int tip = atoi(oku("Arac tipi (1-Motosiklet 2-Otomobil 3-Minibus): ").c_str());
+    if (tip < 1 || tip > 3) { cout << "Gecersiz arac tipi!" << endl; return; }
     araclar[yer].plaka = plaka;
     araclar[yer].tip = tip;
     kaydet();
-    cout << "Araç eklendi. Park yeri: " << yer + 1 << endl;
+    cout << "Arac eklendi. Park yeri: " << yer + 1 << endl;
 }
 
 void ara() {
     string plaka = oku("Aranacak plaka: ");
     int i = bul(plaka);
-    if (plaka == "" || i == -1) cout << "Araç bulunamadý." << endl;
+    if (plaka == "" || i == -1) cout << "Arac bulunamadi." << endl;
     else yazdir(i);
 }
 
@@ -82,55 +79,51 @@ void listele() {
             yazdir(i);
             dolu++;
         }
-    cout << "Dolu: " << dolu << " / Boþ: " << KAPASITE - dolu << endl;
+    cout << "Dolu: " << dolu << " / Bos: " << KAPASITE - dolu << endl;
 }
 
 void cikis() {
-    string plaka = oku("Çýkýþ yapacak plaka: ");
+    string plaka = oku("Cikis yapacak plaka: ");
     int i = bul(plaka);
-    if (plaka == "" || i == -1) { cout << "Araç bulunamadý." << endl; return; }
-    int saat = atoi(oku("Kaç saat kaldý: ").c_str());
-    if (saat < 1) { cout << "Geçersiz saat!" << endl; return; }
+    if (plaka == "" || i == -1) { cout << "Arac bulunamadi." << endl; return; }
+    int saat = atoi(oku("Kac saat kaldi: ").c_str());
+    if (saat < 1) { cout << "Gecersiz saat!" << endl; return; }
     int ucret = 50;
     if (araclar[i].tip == 1) ucret = 20;
     if (araclar[i].tip == 2) ucret = 30;
     kazanc += saat * ucret;
     araclar[i].plaka = "";
     kaydet();
-    cout << "Ücret: " << saat * ucret << " TL. Araç kaydý silindi." << endl;
+    cout << "Ucret: " << saat * ucret << " TL. Arac kaydi silindi." << endl;
 }
 
 void doluluk() {
     for (int i = 0; i < KAPASITE; i++) {
         cout << "Yer " << i + 1 << ": ";
-        if (araclar[i].plaka == "") cout << "Boþ" << endl;
+        if (araclar[i].plaka == "") cout << "Bos" << endl;
         else cout << araclar[i].plaka << endl;
     }
 }
 
 int main() {
-#ifdef _WIN32
-    SetConsoleOutputCP(1254);
-    SetConsoleCP(1254);
-#endif
     yukle();
     while (true) {
         cout << endl << "===== OTOPARK OTOMASYONU =====" << endl;
-        cout << "1. Araç Ekle" << endl;
-        cout << "2. Araç Ara" << endl;
-        cout << "3. Araçlarý Listele" << endl;
-        cout << "4. Araç Çýkýþý (Sil)" << endl;
+        cout << "1. Arac Ekle" << endl;
+        cout << "2. Arac Ara" << endl;
+        cout << "3. Araclari Listele" << endl;
+        cout << "4. Arac Cikisi (Sil)" << endl;
         cout << "5. Doluluk Durumu" << endl;
-        cout << "6. Toplam Kazanç" << endl;
-        cout << "0. Programdan Çýk" << endl;
-        string secim = oku("Seçiminiz: ");
+        cout << "6. Toplam Kazanc" << endl;
+        cout << "0. Programdan Cik" << endl;
+        string secim = oku("Seciminiz: ");
         if (secim == "1") ekle();
         else if (secim == "2") ara();
         else if (secim == "3") listele();
         else if (secim == "4") cikis();
         else if (secim == "5") doluluk();
-        else if (secim == "6") cout << "Toplam kazanç: " << kazanc << " TL" << endl;
+        else if (secim == "6") cout << "Toplam kazanc: " << kazanc << " TL" << endl;
         else if (secim == "0") break;
-        else cout << "Geçersiz seçim!" << endl;
+        else cout << "Gecersiz secim!" << endl;
     }
 }
